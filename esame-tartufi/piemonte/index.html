@@ -522,6 +522,10 @@ if (D.length) {
   if (Array.isArray(S.ripasso)) S.ripasso = S.ripasso.filter(n => esiste.has(n));
   if (S.livello > LIVELLI) S.livello = LIVELLI;
 }
+// 30/11/2026: elenco NUOVO della Regione (Marche: decreto 16/2025 al posto dell'elenco del 2016). I numeri salvati nel mazzo e
+// nel ripasso indicavano domande dell'elenco vecchio: si svuotano solo quelli, restano livello, stelle, record e punti.
+// L'etichetta 'elenco' di ogni regione sta in costruisci_sito.py e si cambia solo quando la Regione cambia l'elenco.
+if (R && R.elenco && S.elenco !== R.elenco) { S.mazzo = []; S.ripasso = []; S.elenco = R.elenco; }
 // ?cestino=N fa vedere il cestino con N tartufi senza giocare (prova: non salva niente)
 const PROVA = Math.min(LIVELLI, parseInt(PAR.get('cestino')) || 0);
 if (PROVA) { S.stelle = {}; for (let n = 1; n <= PROVA; n++) S.stelle[n] = n % 3 + 1; S.livello = Math.min(LIVELLI, PROVA + 1); }
@@ -978,7 +982,12 @@ function mostraDomanda() {
   $('opz').innerHTML = '';
   // 20/10/2026: «Nessuna delle precedenti» resta l'ultima (in prima posizione non ha senso): si mescolano le altre
   const fondo = [0, 1, 2].filter(k => /^\s*nessuna delle precedenti/i.test(d.a[k]));
-  mescola([0, 1, 2].filter(k => !fondo.includes(k))).concat(fondo).forEach((k, pos) => {
+  // 30/11/2026: gli elenchi ufficiali si mettono pari pari. Se una risposta rimanda alle altre per lettera o posizione
+  // («Sia (a) che (b)», «Sia B che C», «predette», «suddetti»), le risposte restano nell'ordine della Regione,
+  // così le lettere A B C dei bottoni tornano col testo (Marche n. 308, nove domande dell'Emilia 2026)
+  const RIMANDO = /\(\s*[abc]\s*\)|\bsia\s+[abc]\s+che\s+[abc]\b|\b(pre|sud)dett[aeio]\b/i;
+  const ordine = d.a.some(t => RIMANDO.test(t)) ? [0, 1, 2] : mescola([0, 1, 2].filter(k => !fondo.includes(k))).concat(fondo);
+  ordine.forEach((k, pos) => {
     const b = document.createElement('button');
     b.className = 'opz'; b.dataset.k = k;
     b.innerHTML = `<span class="lett">${'ABC'[pos]}</span><span></span>`;
@@ -989,8 +998,8 @@ function mostraDomanda() {
   rimaste();
 }
 // domande sulla struttura del tartufo: si mostra il tartufo tagliato, le scritte solo dopo la risposta
-// domande sulla struttura del tartufo (gleba, peridio), scelte a mano per ogni regione
-const FIG_REG = { marche: [3, 5, 6, 7, 9, 14, 16, 17, 19], lazio: [85, 86, 87, 88, 93, 94, 95], campania: [2, 70, 81, 84, 188], toscana: [301] };
+// domande sulla struttura del tartufo (gleba, peridio), scelte a mano per ogni regione (Marche: elenco 2025, dal 30/11/2026)
+const FIG_REG = { marche: [21, 22, 23, 24, 67, 68, 69, 70, 72, 76, 78, 79], lazio: [85, 86, 87, 88, 93, 94, 95], campania: [2, 70, 81, 84, 188], toscana: [301] };
 const FIG = new Set(FIG_REG[REG] || []);
 const FRASI = ['Giusto!', 'Trovato!', 'Che fiuto!', 'Bravo!', 'Esatto!'];
 async function rispondi(k, el) {
