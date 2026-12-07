@@ -16,6 +16,10 @@
   if (!forza) { if (location.hash === '#libro') return; try { if (sessionStorage.getItem('uscitaLibro')) return; sessionStorage.setItem('uscitaLibro', '1'); } catch (e) {} }
   function conta(n) { try { if (typeof gtag === 'function') gtag('event', n); } catch (e) {} }
   var fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ⚠️ NATALE (7/12/2026, Promo libro 2, testo scelto da lui): fino al 20/12 sfondo rosso scuro, neve solo ai bordi (mai sotto
+  // le scritte), «Un gruppo micologico. Vent'anni di amicizia, troppi segreti e una cena finita male.», «idea regalo per chi va
+  // a funghi», «Se ami i funghi e i gialli, non perdertelo.» e «Regalalo su Amazon». Dopo il 20/12 torna da sola quella di prima.
+  var NATALE = Date.now() < Date.parse('2026-12-20T23:59:59+01:00');
   var COP = 'immagini/libro/copertina-800.webp', DORSO = 'immagini/libro/dorso.webp';
 
   var f = document.createElement('link'); f.rel = 'stylesheet';
@@ -59,6 +63,11 @@
     '#usc .entra{display:block;margin:16px auto 0;background:none;border:0;color:#aaa;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}' +
     '@media (max-width:600px){#usc br.tel{display:inline}#usc .scena{min-height:88vh}#usc .r{font-size:18px}#usc .r0{font-size:40px}#usc .r3{font-size:28px}#usc .r4,#usc .r5{font-size:17px}#usc .r4{margin-top:18px}#usc .tit{font-size:40px}#usc .bot{font-size:17px;padding:12px 24px}}' +
     '@media (max-height:700px){#usc .r{font-size:16px}#usc .r0{font-size:34px}#usc .r3{font-size:24px;margin:6px 0 10px}#usc .r4,#usc .r5{font-size:15px}#usc .tit{font-size:34px}#usc .fine{margin-top:18px}#usc .bot{margin-top:14px;min-height:44px}#usc .entra{margin-top:10px}}';
+  if (NATALE) css.textContent += '#usc{background:radial-gradient(ellipse at 50% 45%,#5e0812 0%,#46050d 50%,#260207 100%)}' +
+    '#usc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.5) 0 1.4px,transparent 2.2px) 0 0/58px 44px,radial-gradient(circle at 62% 70%,rgba(255,255,255,.35) 0 1.1px,transparent 1.9px) 0 0/44px 36px,radial-gradient(circle at 40% 10%,rgba(255,255,255,.25) 0 .9px,transparent 1.6px) 0 0/31px 27px;pointer-events:none;z-index:0;' +
+    '-webkit-mask-image:radial-gradient(ellipse 46% 44% at 50% 50%,transparent 70%,#000 100%);mask-image:radial-gradient(ellipse 46% 44% at 50% 50%,transparent 70%,#000 100%)}' +
+    '#usc .alone{opacity:.55}' +
+    '#usc .nat-r{display:block;margin:16px auto 0;color:#fff;font-weight:700;font-size:clamp(17px,2.2vw,21px);max-width:560px;line-height:1.3}';
   document.head.appendChild(css);
 
   var o = document.createElement('div'); o.id = 'usc';
@@ -69,15 +78,15 @@
     '<div class="scena">' +
       '<div class="testo">' +
         '<span class="r r0">Novembre 2002.</span>' +
-        '<span class="r r1">La cena sociale del Gruppo Micologico.</span>' +
-        '<span class="r r2">Vent’anni di amicizia, segreti da nascondere e un buon motivo per uccidere.</span>' +
+        '<span class="r r1">' + (NATALE ? 'Un gruppo micologico.' : 'La cena sociale del Gruppo Micologico.') + '</span>' +
+        '<span class="r r2">' + (NATALE ? 'Vent’anni di amicizia,<br class="tel"> troppi segreti e una cena finita&nbsp;male.' : 'Vent’anni di amicizia, segreti da nascondere e un buon motivo per uccidere.') + '</span>' +
         '<span class="r r4">Il primo caso del conte<br class="tel"> Edoardo Doglio di Valdilupo,<br>cercatore pigro e gourmet testardo.</span>' +
         '<span class="r r5">Al suo fianco, un lagotto romagnolo con un ottimo naso e molte opinioni.</span>' +
       '</div>' +
       '<div class="fine">' +
         '<a class="tit" href="' + AMAZON + '" target="_blank" rel="noopener">«A funghi con delitto»</a>' +
-        '<span class="ora">ora su Amazon</span>' +
-        '<a class="bot" href="' + AMAZON + '" target="_blank" rel="noopener">Compralo su Amazon <span aria-hidden="true">›</span></a>' +
+        (NATALE ? '<span class="ora">idea regalo<br class="tel"> per chi va a funghi</span><span class="nat-r">Se ami i funghi e i gialli,<br class="tel"> non perdertelo.</span>' : '<span class="ora">ora su Amazon</span>') +
+        '<a class="bot" href="' + AMAZON + '" target="_blank" rel="noopener">' + (NATALE ? 'Regalalo' : 'Compralo') + ' su Amazon <span aria-hidden="true">›</span></a>' +
         '<button class="entra">Entra nel sito</button>' +
       '</div>' +
     '</div>';
