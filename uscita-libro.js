@@ -94,11 +94,29 @@
   function $(s) { return o.querySelector(s); }
   function righe() { return o.querySelectorAll('.r'); }
   var vecchioOverflow;
-  function chiudi() { conta('libro_anteprima_chiusa'); o.classList.add('via'); document.documentElement.style.overflow = vecchioOverflow || ''; setTimeout(function () { o.remove(); }, 650); document.removeEventListener('keydown', esc); }
+  // il filmato della home (7/12/2026, suo): fermo all'inizio finché c'è l'anteprima, riparte da zero quando la si chiude.
+  // Prima partiva sotto e alla chiusura era già a metà, con le prime scritte perse.
+  var film = document.getElementById('film'), filmVa = false;
+  function filmFermo() { if (film && o.parentNode) { film.pause(); } }
+  function filmFerma() {
+    if (!film) return;
+    filmVa = !film.paused || film.hasAttribute('autoplay');
+    film.dataset.fermato = '1'; film.pause(); try { film.currentTime = 0; } catch (e) {}
+    film.addEventListener('play', filmFermo);
+  }
+  function filmRiparti() {
+    if (!film) return;
+    film.removeEventListener('play', filmFermo);
+    delete film.dataset.fermato;
+    if (!filmVa) return;
+    try { film.currentTime = 0; } catch (e) {}
+    setTimeout(function () { if (film.currentTime > 1) film.load(); var p = film.play(); if (p && p.catch) p.catch(function () {}); }, 120);
+  }
+  function chiudi() { conta('libro_anteprima_chiusa'); o.classList.add('via'); document.documentElement.style.overflow = vecchioOverflow || ''; setTimeout(function () { o.remove(); }, 650); filmRiparti(); document.removeEventListener('keydown', esc); }
   function esc(e) { if (e.key === 'Escape') chiudi(); }
 
   function parti() {
-    document.body.appendChild(o);
+    document.body.appendChild(o); filmFerma();
     vecchioOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
     $('.chiudi').onclick = chiudi; $('.entra').onclick = chiudi; conta('libro_anteprima');
     [$('.tit'), $('.bot')].forEach(function (a) { a.addEventListener('click', function () { conta('libro_amazon_anteprima'); }); }); document.addEventListener('keydown', esc);
