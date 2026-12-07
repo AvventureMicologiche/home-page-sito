@@ -425,8 +425,8 @@ html { scroll-padding-top: 100px; }
 /* 7/12/2026, NATALE (Promo libro 2, mockup approvato il 1/12 in promo-libro/natale/): fino al 20/12 la striscia e' rossa con neve, alberello e campanelli
    e dice «Idea regalo per chi va a funghi». La accende lo script subito dopo la striscia (classe .natale); dopo il 20/12 torna da sola quella gialla. */
 :root{
- --n-rosso:linear-gradient(160deg,#d42a35 0%,#b3121f 55%,#8a0c18 100%);
- --n-neve:radial-gradient(circle at 12% 30%,rgba(255,255,255,.55) 0 1.3px,transparent 2px) 0 0/46px 34px,
+ --n-rosso:linear-gradient(#8f0d19,#8f0d19);
+ --n-neve:linear-gradient(90deg,rgba(143,13,25,0) 0,rgba(143,13,25,0) 10%,#8f0d19 24%,#8f0d19 76%,rgba(143,13,25,0) 90%,rgba(143,13,25,0) 100%),radial-gradient(circle at 12% 30%,rgba(255,255,255,.55) 0 1.3px,transparent 2px) 0 0/46px 34px,
           radial-gradient(circle at 62% 70%,rgba(255,255,255,.4) 0 1px,transparent 1.8px) 0 0/38px 28px,
           radial-gradient(circle at 40% 10%,rgba(255,255,255,.3) 0 .9px,transparent 1.6px) 0 0/27px 23px;
  --n-campanelli:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 60'%3E%3Cg stroke='%238a5a00' stroke-width='1.6' fill='%23f7c93a'%3E%3Cpath transform='rotate(-18 24 34)' d='M12 44c0-13 5-23 12-23s12 10 12 23l4 4H8z'/%3E%3Cpath transform='rotate(18 40 34)' d='M28 44c0-13 5-23 12-23s12 10 12 23l4 4H24z'/%3E%3C/g%3E%3Ccircle cx='19' cy='53' r='3.2' fill='%238a5a00'/%3E%3Ccircle cx='45' cy='53' r='3.2' fill='%238a5a00'/%3E%3Cpath d='M32 15c-7-9-17-6-14 1 2 4 9 4 14-1zm0 0c7-9 17-6 14 1-2 4-9 4-14-1z' fill='%23d61f2c' stroke='%23fff' stroke-width='1.2'/%3E%3Cpath d='M30 17l-6 12M34 17l6 12' stroke='%23d61f2c' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='15.5' r='3.4' fill='%23d61f2c' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E");
@@ -435,6 +435,8 @@ html { scroll-padding-top: 100px; }
 .striscia-libro:not(.natale) .n-si, .striscia-libro:not(.natale) .n-alb, .striscia-libro:not(.natale) .n-cam, .striscia-libro.natale .n-no { display: none !important; }
 .striscia-libro.natale { background: var(--n-neve), var(--n-rosso); color: #fff; box-shadow: inset 0 -2px 0 #f7c93a; }
 .striscia-libro.natale b, .striscia-libro.natale .vai { color: #ffe08a; }
+.striscia-libro.natale { text-shadow: 0 1px 1px rgba(0,0,0,.35); font-weight: 500; }
+@media (min-width: 735px) { .striscia-libro.natale { height: 44px; font-size: 15.5px; } }
 .striscia-libro .n-alb, .striscia-libro .n-cam { display: inline-block; flex: none; background: center/contain no-repeat; }
 .striscia-libro .n-alb { width: 22px; height: 30px; background-image: var(--n-albero); }
 .striscia-libro .n-cam { width: 30px; height: 28px; background-image: var(--n-campanelli); }
