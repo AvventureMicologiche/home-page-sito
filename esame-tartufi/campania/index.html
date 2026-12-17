@@ -270,26 +270,39 @@ main{max-width:720px;margin:0 auto;padding:10px 12px 12px}
 #scena .yt-scena .play{position:absolute;left:50%;top:44%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:13px;background:#ff0000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 2l5 3-5 3z' fill='white'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 #scena .yt-scena .scritta{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;font-weight:800;font-size:17px;line-height:1.15;text-align:left}
 #scena .yt-scena .scritta small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#ff6b62;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
-/* ---------- il libro a fine livello, a turno col video (28/11/2026, scheda «Promo libro») ----------
-   Il primo livello superato mostra il libro, il successivo il video del canale «A funghi con delitto» (link Amazon), e cosi' via.
-   Stessa scena del video: fondo sfocato (la copertina), al centro il libro 3D che gira e accanto titolo e bottone. */
-#scena .libro-scena{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,34px)}
-#scena .libro-scena .sfoca{filter:blur(22px) brightness(.5) saturate(1.2)}
-#scena .libro-scena .q-lib{position:relative;z-index:1;display:flex;align-items:center;gap:clamp(14px,4vw,34px);text-decoration:none;color:#fff;height:100%;padding:0 12px}
-#scena .q-lb{position:relative;height:74%;aspect-ratio:5/8;flex:0 0 auto;perspective:900px}
-#scena .q-l3{position:absolute;inset:0;transform-style:preserve-3d;animation:qGira 6s ease-in-out infinite}
-@keyframes qGira{0%,100%{transform:rotateY(42deg) rotateX(3deg)}50%{transform:rotateY(18deg) rotateX(1deg)}}
-#scena .q-lf,#scena .q-ld,#scena .q-lr{position:absolute;top:0;height:100%}
-#scena .q-lf{left:0;width:100%;transform:translateZ(8px);overflow:hidden;border-radius:1px 3px 3px 1px}
-#scena .q-lf img{width:100%;height:100%;display:block;object-fit:fill}
-#scena .q-ld{left:0;width:16px;transform:translateX(-50%) rotateY(-90deg);background:url(/immagini/libro/dorso.webp) center/100% 100%}
-#scena .q-lr{left:0;width:100%;transform:translateZ(-8px);background:#b98f12;box-shadow:14px 18px 34px rgba(0,0,0,.6)}
-#scena .q-tx{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:min(330px,52vw)}
-#scena .q-tx small{font-size:clamp(11px,1.6vw,14px);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe08a}
-#scena .q-tx b{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(28px,5.4vw,52px);line-height:.95;color:#ecb91a;text-shadow:0 1px 0 #b8890c,0 2px 0 #946d07,0 3px 0 #7a5905,0 6px 12px rgba(0,0,0,.6)}
-#scena .q-tx span{font-size:clamp(12px,1.7vw,15px);font-weight:600;color:#f3e4c4}
-#scena .q-tx i{font-style:normal;margin-top:6px;padding:7px 16px;border-radius:99px;background:#ecb91a;color:#111;font-weight:800;font-size:clamp(13px,1.9vw,16px);box-shadow:0 3px 0 #a8761a;white-space:nowrap}
-#scena .libro-scena .q-lib:hover i{background:#f6c938}
+/* ---------- il libro nel quiz (17/12/2026, scheda «Quiz tartufi 6») ----------
+   Prima (28/11-17/12) il libro usciva nella scena del bosco a turno col video, e solo dopo 2,5 s: 0 clic in tre settimane.
+   Ora, sua scelta: 1) una SCHEDA sopra il gioco, una volta per visita, dopo il 3° livello superato della visita (come
+   l'anteprima della home); 2) una RIGA GIALLA nel cartellino del risultato ogni 3 livelli superati, mai insieme alla scheda.
+   La scena del bosco resta ai video, a ogni livello superato. Prova: ?libro=scheda oppure ?libro=riga. */
+.lb3{position:relative;display:block;aspect-ratio:5/8;flex:0 0 auto;perspective:700px}
+.lb3 .l3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-22deg)}
+.lb3 .lf{position:absolute;inset:0;transform:translateZ(5px);overflow:hidden;border-radius:1px 3px 3px 1px;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.lb3 .lf img{width:100%;height:100%;display:block;object-fit:fill}
+.lb3 .lr{position:absolute;inset:0;transform:translateZ(-5px);background:#b98f12}
+.conferma .carta.lib-sch{position:relative;max-width:360px;width:100%;padding:16px 16px 14px;color:var(--ink)}
+.lib-sch .chiudi{position:absolute;top:8px;right:10px;width:32px;height:32px;border-radius:50%;border:2px solid var(--legno2);background:var(--carta2);font-weight:800;font-size:15px;line-height:1;color:var(--legno2);padding:0}
+.lib-sch .regalo{display:inline-block;background:#c8312b;color:#fff;font-weight:800;font-size:12.5px;border-radius:99px;padding:1px 10px;margin-bottom:6px}
+.lib-sch .occh{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--legno)}
+.lib-sch .riga{display:flex;gap:14px;align-items:center;justify-content:center;text-align:left;margin:8px 0 10px}
+.lib-sch .lb3{height:min(150px,22vh)}
+.lib-sch .tit{font-family:'Bebas Neue',Impact,sans-serif;font-size:34px;line-height:.95;color:#2a1d0e}
+.lib-sch .chi{font-size:15px;font-weight:700;color:var(--muted);margin-top:4px}
+.lib-sch .msg{font-size:16px;line-height:1.3;font-weight:600;margin:0 0 12px}
+.lib-sch .msg b{font-weight:800}
+.lib-sch .bott{display:block;background:#f6c938;color:#2a1d0e;font-weight:800;font-size:18px;border-radius:14px;padding:10px 12px;box-shadow:0 5px 0 #b98f12;text-decoration:none}
+.lib-sch .bott:active{transform:translateY(4px);box-shadow:0 1px 0 #b98f12}
+.lib-sch .poi{display:inline-block;margin-top:10px;border:0;background:none;font:inherit;font-weight:700;color:var(--muted);text-decoration:underline;font-size:15px;padding:4px 8px}
+.lib-riga{display:flex;gap:11px;align-items:center;text-align:left;background:linear-gradient(#fff5cf,#fbe7a1);border:2px solid #d9a92a;border-radius:14px;padding:8px 10px;margin:10px 0 0;text-decoration:none;color:var(--ink)}
+.lib-riga .lb3{height:66px}
+.lib-riga .t1{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9a6a0c}
+.lib-riga .t2{display:block;font-size:15.5px;font-weight:800;line-height:1.15}
+.lib-riga .t3{display:block;font-size:13.5px;font-weight:700;color:#7a5410;margin-top:1px}
+/* con la riga il cestino e le stelle si fanno più piccoli, così il tasto del livello dopo resta nello schermo */
+.fine.con-riga .cestino{width:min(150px,40vw,13vh)}
+.fine.con-riga .stelle{height:46px}
+.fine.con-riga .stella{width:42px;height:42px}
+@media (max-height:700px){ .fine.con-riga .cestino{display:none} }   /* telefoni bassi (640, 667): il tasto non esce dallo schermo */
 /* 21/10/2026: tolta la regola del telefono (copertina a tutta larghezza, attaccata a sinistra): ora la copertina sta dentro
    l'altezza della scena e in gioco è più stretta dello schermo; centrata con le bande sfocate ai due lati, come al computer */
 /* ---------- serie di fila e classifica ---------- */
@@ -450,6 +463,7 @@ a.reg{text-decoration:none;display:block}
       <div class="totale"><small>Punti del livello</small><span id="fPunti">0</span></div>
       <p class="c-fila" id="fFila"></p>
       <div id="fClass"></div>
+      <div id="fLibro"></div>
       <button class="btn pulsa" id="fBtn"></button>
       <p class="ripasso-tit" id="ripTit"></p>
       <ul class="ripasso" id="rip"></ul>
@@ -531,9 +545,11 @@ const PROVA = Math.min(LIVELLI, parseInt(PAR.get('cestino')) || 0);
 if (PROVA) { S.stelle = {}; for (let n = 1; n <= PROVA; n++) S.stelle[n] = n % 3 + 1; S.livello = Math.min(LIVELLI, PROVA + 1); }
 // ?festa=1 fa vedere subito la festa finale (prova: non salva niente)
 const FESTA = new URLSearchParams(location.search).has('festa');
+// ?libro=scheda o ?libro=riga: un livello che finisce alla prima risposta, con la scheda o la riga del libro (prova: non salva, niente eventi)
+const LIBRO_P = (PAR.get('libro') || '').replace(/[^a-z]/g, '');
 // eventi GA4 del gioco (4/10/2026): regione e livello in ogni evento
-function qa(nome, p) { if (FESTA) return; try { gtag('event', nome, Object.assign({ regione: REG || '' }, p || {})); } catch (e) {} }
-const salva = () => { if (PROVA || FESTA) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function qa(nome, p) { if (FESTA || LIBRO_P) return; try { gtag('event', nome, Object.assign({ regione: REG || '' }, p || {})); } catch (e) {} }
+const salva = () => { if (PROVA || FESTA || LIBRO_P) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 /* ---------- immagini ---------- */
 // ⚠️ 20/10/2026: jsDelivr TOLTO (sul commit nuovo della home dava 404 e attese di 20 s a caso): le immagini
@@ -1073,6 +1089,7 @@ async function fineLivello(vinto) {
     li.children[2].textContent = '✓ ' + d.a[d.ok];
     $('rip').appendChild(li);
   });
+  libroFineLivello(vinto, tutto, S.livello);
   if (vinto) {
     metti('uomo', 'uomo-esulta-video'); metti('cane', 'cane-felice-video');
     S.stelle[S.livello] = Math.max(S.stelle[S.livello] || 0, st);
@@ -1105,7 +1122,8 @@ async function fineLivello(vinto) {
   const fine = punti, t0 = performance.now();
   (function conta(t) { const p = Math.min(1, (t - t0) / 700); $('fPunti').textContent = Math.round(fine * p); if (p < 1) requestAnimationFrame(conta); })(t0);
 }
-$('fBtn').onclick = iniziaLivello;
+// se la scheda del libro sta per uscire e si tocca già il tasto del livello dopo, prima esce la scheda
+$('fBtn').onclick = () => { if (schedaAttesa) { mostraScheda(); return; } iniziaLivello(); };
 
 /* ---------- video del canale a fine livello ---------- */
 const CANALE = 'https://www.youtube.com/@avventuremicologiche?sub_confirmation=1';
@@ -1145,20 +1163,64 @@ const escVideo = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>
 const YT_LOGO = '<svg width="18" height="13" viewBox="0 0 24 17" aria-hidden="true"><path fill="currentColor" d="M23.5 2.7A3 3 0 0 0 21.4.6C19.5 0 12 0 12 0S4.5 0 2.6.6A3 3 0 0 0 .5 2.7C0 4.6 0 8.5 0 8.5s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 12.1V4.9l6.2 3.6-6.2 3.6z"/></svg>';
 let videoTimer = null;
 function togliVideo() { clearTimeout(videoTimer); document.querySelectorAll('.yt-scena').forEach(e => e.remove()); }
-let turniFine = 0;
+/* ---------- il libro nel quiz (17/12/2026, vedi lo stile .lib-sch / .lib-riga) ----------
+   Eventi GA4: quiz_libro_scheda e quiz_libro_riga quando escono, quiz_libro (posto: scheda/riga) al clic verso Amazon,
+   quiz_libro_chiusa (come: continua/x/fuori) quando si chiude la scheda. «Visita» = la scheda del browser (sessionStorage). */
 const AMAZON_LIBRO = 'https://www.amazon.it/dp/B0HSZ41P8S';
-function libroFineLivello(n) {
-  if (!document.getElementById('font-libro')) { const f = document.createElement('link'); f.id = 'font-libro'; f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap'; document.head.appendChild(f); }
-  $('scena').insertAdjacentHTML('beforeend', `<div class="yt-scena libro-scena"><span class="sfoca" style="background-image:url(/immagini/libro/copertina-500.webp)"></span>
-    <a class="q-lib" href="${AMAZON_LIBRO}" target="_blank" rel="noopener"><span class="q-lb"><span class="q-l3"><span class="q-lr"></span><span class="q-ld"></span><span class="q-lf"><img src="/immagini/libro/copertina-500.webp" alt=""></span></span></span>
-    <span class="q-tx"><small>Il nostro giallo</small><b>A funghi con delitto</b><span>raccontato da Archie</span><i>Compralo su Amazon ›</i></span></a></div>`);
-  document.querySelector('.libro-scena .q-lib').addEventListener('click', () => qa('quiz_libro', { livello: n }));
-  videoTimer = setTimeout(() => { const y = document.querySelector('.yt-scena'); if (y) y.classList.add('su'); }, 2500);
+const LIBRO_3D = '<span class="lb3"><span class="l3"><span class="lr"></span><span class="lf"><img src="/immagini/libro/copertina-500.webp" alt=""></span></span></span>';
+let vinteQui = 0, schedaVista = false, schedaAttesa = false, schedaTimer = null, schedaLiv = 0;
+try { schedaVista = sessionStorage.getItem('quizLibroScheda') === '1'; } catch (e) {}
+function caricaFontLibro() {
+  if (document.getElementById('font-libro')) return;
+  const f = document.createElement('link'); f.id = 'font-libro'; f.rel = 'stylesheet';
+  f.href = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap'; document.head.appendChild(f);
+}
+function libroFineLivello(vinto, tutto, n) {
+  const box = $('fLibro'); box.innerHTML = ''; $('cFine').classList.remove('con-riga');
+  clearTimeout(schedaTimer); schedaAttesa = false;
+  if (!vinto || tutto) return;                  // niente libro dopo i tre errori e alla festa finale
+  vinteQui++;
+  if (S.daInviare) return;                      // c'è la proposta della classifica: il libro aspetta il livello dopo
+  if (!schedaVista && vinteQui >= 3) {          // la scheda: dopo il 3° livello superato della visita, una volta sola
+    schedaAttesa = true; schedaLiv = n; caricaFontLibro();
+    schedaTimer = setTimeout(mostraScheda, 1600);   // prima si vedono le stelle
+    return;
+  }
+  if (vinteQui % 3 === 0) {                     // la riga gialla: ogni 3 livelli superati, mai insieme alla scheda
+    box.innerHTML = `<a class="lib-riga q-lib" href="${AMAZON_LIBRO}" target="_blank" rel="noopener">${LIBRO_3D}<span>
+      <span class="t1">Il quiz è gratis</span><span class="t2">Ti è utile? Regala il nostro giallo «A funghi con delitto»</span>
+      <span class="t3">Guardalo su Amazon ›</span></span></a>`;
+    $('cFine').classList.add('con-riga');
+    box.querySelector('a').addEventListener('click', () => qa('quiz_libro', { livello: n, posto: 'riga' }));
+    qa('quiz_libro_riga', { livello: n });
+  }
+}
+function mostraScheda() {
+  clearTimeout(schedaTimer);
+  if (!schedaAttesa || $('sFine').hidden || document.querySelector('.lib-sch')) return;
+  schedaAttesa = false; schedaVista = true;
+  try { if (!LIBRO_P) sessionStorage.setItem('quizLibroScheda', '1'); } catch (e) {}
+  const n = schedaLiv, c = document.createElement('div'); c.className = 'conferma';
+  c.innerHTML = `<div class="carta lib-sch" role="dialog" aria-label="Il nostro libro">
+    <button class="chiudi" aria-label="Chiudi">✕</button>
+    <span class="regalo">🎁 Idea regalo per chi va a tartufi</span>
+    <div class="occh">Il nostro giallo</div>
+    <div class="riga">${LIBRO_3D}<div><div class="tit">A funghi<br>con delitto</div><div class="chi">raccontato da Archie</div></div></div>
+    <p class="msg">Il quiz è gratis e lo resta. <b>Se ti è utile, sostienici col nostro libro.</b></p>
+    <a class="bott q-lib" href="${AMAZON_LIBRO}" target="_blank" rel="noopener">Guardalo su Amazon ›</a>
+    <button class="poi">Continua a giocare</button></div>`;
+  document.body.appendChild(c);
+  $('fx').style.visibility = 'hidden';          // la pioggia di foglie e tartufi non passa sopra la scheda
+  qa('quiz_libro_scheda', { livello: n });
+  const togli = () => { c.remove(); $('fx').style.visibility = ''; };
+  const via = come => { togli(); qa('quiz_libro_chiusa', { livello: n, come: come }); };
+  c.querySelector('.chiudi').onclick = () => via('x');
+  c.onclick = e => { if (e.target === c) via('fuori'); };
+  c.querySelector('.poi').onclick = () => { via('continua'); iniziaLivello(); };
+  c.querySelector('.bott').addEventListener('click', () => { qa('quiz_libro', { livello: n, posto: 'scheda' }); setTimeout(togli, 300); });
 }
 function videoFineLivello(n) {
   togliVideo();
-  // a turno: prima il libro, al livello dopo il video del canale (sua scelta, 28/11)
-  if (++turniFine % 2 === 1) { libroFineLivello(n); return; }
   let k; do { k = Math.random() * VIDEO.length | 0; } while (k === ultimoVideo && VIDEO.length > 1);
   ultimoVideo = k;
   const v = VIDEO[k], liv = n;
@@ -1229,6 +1291,16 @@ if (FESTA && R) {
   S.livello = LIVELLI; S.stelle = {}; for (let n = 1; n < LIVELLI; n++) S.stelle[n] = n % 4 ? 3 : 2; S.puntiTot = 16800;
   iniziaLivello();
   i = 9; punti = 1500; serie = 2;
+  [...$('tappe').children].forEach((t, k) => { if (k < 9) t.classList.add('ok'); });
+  $('hPunti').textContent = punti;
+  mostraDomanda();
+}
+// prova del libro: ?libro=scheda (il prossimo livello superato è il 3° della visita) o ?libro=riga (il 6°, scheda già vista);
+// come la prova della festa si parte dall'ultima domanda del livello, con le prime 9 già giuste
+if (LIBRO_P && R && !FESTA) {
+  vinteQui = LIBRO_P === 'riga' ? 5 : 2; schedaVista = LIBRO_P === 'riga'; S.daInviare = null;
+  iniziaLivello();
+  i = 9; punti = 1350; serie = 2;
   [...$('tappe').children].forEach((t, k) => { if (k < 9) t.classList.add('ok'); });
   $('hPunti').textContent = punti;
   mostraDomanda();
