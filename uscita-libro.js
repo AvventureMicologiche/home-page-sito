@@ -13,6 +13,8 @@
   var AMAZON = 'https://www.amazon.it/dp/B0HSZ41P8S';
   var V = 3;
   var forza = /[?&]anteprima=1/.test(location.search);
+  // 17/12/2026 (scheda 157): fino al 20/12 al posto di questa anteprima c'è la barra di Natale (barra-natale.js, classe bn-natale in index.html)
+  if (document.documentElement.classList.contains('bn-natale')) return;
   if (!forza) { if (location.hash === '#libro') return; try { if (sessionStorage.getItem('uscitaLibro')) return; sessionStorage.setItem('uscitaLibro', '1'); } catch (e) {} }
   function conta(n) { try { if (typeof gtag === 'function') gtag('event', n); } catch (e) {} }
   var fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
