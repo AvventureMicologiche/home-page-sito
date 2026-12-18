@@ -33,6 +33,10 @@
 .barra-sito{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:720px;margin:0 auto;padding:8px 12px 0}
 .marchio{color:#e9d6b4;text-decoration:none;font-weight:800;font-size:15px;line-height:1.1}
 .marchio small{display:block;font-weight:600;font-size:11px;color:#a8916e}
+.marchio a{color:inherit;text-decoration:none}
+.marchio small a{color:var(--oro);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+/* al telefono c'è posto solo per «Quiz esame tartufi» (99 px a 360): la regione è già nella riga del titolo sotto */
+@media (max-width:560px){ .marchio .br-reg{display:none} }
 .icone{display:flex;gap:6px}
 .ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#e9d6b4;background:rgba(251,243,226,.08);border:1px solid rgba(251,243,226,.18);transition:background .15s,color .15s}
 .ico:hover{background:var(--arancio);color:#fff}
@@ -228,6 +232,10 @@ main{max-width:720px;margin:0 auto;padding:10px 12px 12px}
 @keyframes timbro{to{transform:rotate(-14deg) scale(1);opacity:1}}
 .piede{margin-top:10px;color:#a8916e;font-size:13px;text-align:center}
 .piede button{background:none;border:0;padding:0;color:#d9c29c;text-decoration:underline}
+/* 18/12/2026: «cambia regione» anche sotto il gioco e nel cartellino di fine livello (prima c'era solo nel titolo) */
+.piede a.cambia-reg{color:#d9c29c;text-decoration:underline}
+.f-cambia{margin:10px 0 0;font-size:14px}
+.f-cambia a{color:var(--muted);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 /* ---------- festa finale ---------- */
 .carta.finale{animation:bagliore 1.6s ease-in-out infinite alternate;border-color:var(--oro)}
 @keyframes bagliore{from{box-shadow:0 7px 0 var(--legno2),0 0 18px rgba(242,179,61,.35)}to{box-shadow:0 7px 0 var(--legno2),0 0 46px rgba(242,179,61,.95)}}
@@ -303,6 +311,7 @@ main{max-width:720px;margin:0 auto;padding:10px 12px 12px}
 .fine.con-riga .stelle{height:46px}
 .fine.con-riga .stella{width:42px;height:42px}
 @media (max-height:700px){ .fine.con-riga .cestino{display:none} }   /* telefoni bassi (640, 667): il tasto non esce dallo schermo */
+@media (max-height:660px){ .fine .cestino{width:min(230px,58vw,17vh)} }   /* 18/12/2026: a 360x640 il tasto usciva di 6 px anche senza riga */
 /* 21/10/2026: tolta la regola del telefono (copertina a tutta larghezza, attaccata a sinistra): ora la copertina sta dentro
    l'altezza della scena e in gioco è più stretta dello schermo; centrata con le bande sfocate ai due lati, come al computer */
 /* ---------- serie di fila e classifica ---------- */
@@ -401,7 +410,7 @@ a.reg{text-decoration:none;display:block}
 </head>
 <body>
 <header class="barra-sito">
-  <a class="marchio" href="https://avventuremicologiche.it/">Avventure Micologiche<small>Quiz esame tartufi</small></a>
+  <div class="marchio"><a href="https://avventuremicologiche.it/">Avventure Micologiche</a><small><a href="/esame-tartufi/">Quiz esame tartufi</a><span class="br-reg"> › Veneto</span></small></div>
   <nav class="icone" aria-label="Link"><a class="ico" href="https://avventuremicologiche.it/" aria-label="Home Avventure Micologiche" title="Home Avventure Micologiche"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a class="ico" href="https://precipitazioni.avventuremicologiche.it" target="_blank" rel="noopener" aria-label="Mappa delle piogge (pluviometro)" title="Mappa delle piogge (pluviometro)"><svg viewBox="0 0 24 24"><path d="M7 15.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 15.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 18.5l-1 2.5M12.5 18.5l-1 2.5M17 18.5l-1 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a class="ico" href="https://www.facebook.com/avventuremicologiche/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a><a class="ico" href="https://www.instagram.com/avventuremicologiche/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a><a class="iscriviti" href="https://www.youtube.com/@avventuremicologiche?sub_confirmation=1" target="_blank" rel="noopener" title="Iscriviti al canale YouTube" onclick="try{gtag(&#39;event&#39;,&#39;quiz_iscriviti&#39;,{posto:&#39;barra&#39;})}catch(e){}"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg><span>Iscriviti</span></a></nav>
 </header>
 <h1 class="h1-sito">Esame tartufi Veneto: quiz e test con 138 domande per preparare il patentino, o tesserino, con le risposte</h1>
@@ -465,13 +474,14 @@ a.reg{text-decoration:none;display:block}
       <div id="fClass"></div>
       <div id="fLibro"></div>
       <button class="btn pulsa" id="fBtn"></button>
+      <p class="f-cambia"><a class="cambia-reg" data-posto="fine" href="/esame-tartufi/">cambia regione</a></p>
       <p class="ripasso-tit" id="ripTit"></p>
       <ul class="ripasso" id="rip"></ul>
     </div>
   </section>
 
   <div class="piede">
-    <span id="rigaPiede"><span id="rimaste"></span> · <button id="azzera">ricomincia dal livello 1</button><br></span>
+    <span id="rigaPiede"><span id="rimaste"></span> · <button id="azzera">ricomincia dal livello 1</button> · <a class="cambia-reg" data-posto="sotto" href="/esame-tartufi/">cambia regione</a><br></span>
     <span id="fonte"></span>
   </div>
 </main>
@@ -1263,13 +1273,18 @@ function titolo() {
   schermo('sTitolo'); livelliTitolo(); primoInClassifica();
   $('h1').innerHTML = TITOLO;
   $('regTit').innerHTML = `Regione <b>${R.nome}</b> · <button id="cambiaReg">cambia regione</button>`;
-  $('cambiaReg').onclick = () => { try { localStorage.removeItem('cacciaRegione'); } catch (e) {} location.href = SITO ? '/esame-tartufi/' : location.pathname; };
+  $('cambiaReg').onclick = () => { cambiaRegione('titolo'); location.href = SITO ? '/esame-tartufi/' : location.pathname; };
   $('sotto').textContent = R.prep
     ? `${D.length} domande per preparare l'esame dei tartufi in ${R.nome}, in ${LIVELLI} livelli da 10. Al terzo errore si rifà il livello con domande nuove.`
     : `Le ${D.length} domande ufficiali dell'esame dei tartufi della Regione ${R.nome}, in ${LIVELLI} livelli da 10. Al terzo errore si rifà il livello con domande nuove.`;
   $('fonte').textContent = (R.prep ? 'Domande di preparazione: ' : 'Domande e risposte: ') + R.fonte + '. Regole e risposte possono cambiare: verifica sempre sul sito della Regione.';
   cammina(Infinity);
 }
+// 18/12/2026: tre «cambia regione» (titolo, sotto il gioco, fine livello). Nel sito sono link veri a /esame-tartufi/;
+// nella copia senza sito si torna alla scelta della stessa pagina. Evento quiz_cambia_regione col posto.
+function cambiaRegione(posto) { qa('quiz_cambia_regione', { posto: posto }); try { localStorage.removeItem('cacciaRegione'); } catch (e) {} }
+document.querySelectorAll('a.cambia-reg').forEach(a => a.onclick = e => {
+  cambiaRegione(a.dataset.posto); if (!SITO) { e.preventDefault(); location.href = location.pathname; } });
 function sceltaRegione() {
   schermo('sRegione');
   $('h1r').innerHTML = TITOLO;
