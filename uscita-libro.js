@@ -13,15 +13,15 @@
   var AMAZON = 'https://www.amazon.it/dp/B0HSZ41P8S';
   var V = 3;
   var forza = /[?&]anteprima=1/.test(location.search);
-  // 17/12/2026 (scheda 157): fino al 20/12 al posto di questa anteprima c'è la barra di Natale (barra-natale.js, classe bn-natale in index.html)
+  // 17/12/2026 (scheda 157): fino al 25/12 al posto di questa anteprima c'è la barra di Natale (barra-natale.js, classe bn-natale in index.html)
   if (document.documentElement.classList.contains('bn-natale')) return;
   if (!forza) { if (location.hash === '#libro') return; try { if (sessionStorage.getItem('uscitaLibro')) return; sessionStorage.setItem('uscitaLibro', '1'); } catch (e) {} }
   function conta(n) { try { if (typeof gtag === 'function') gtag('event', n); } catch (e) {} }
   var fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // ⚠️ NATALE (7/12/2026, Promo libro 2, testo scelto da lui): fino al 20/12 sfondo rosso scuro, neve solo ai bordi (mai sotto
+  // ⚠️ NATALE (7/12/2026, Promo libro 2, testo scelto da lui): fino al 25/12 sfondo rosso scuro, neve solo ai bordi (mai sotto
   // le scritte), «Un gruppo micologico. Vent'anni di amicizia, troppi segreti e una cena finita male.», «idea regalo per chi va
-  // a funghi», «Se ami i funghi e i gialli, non perdertelo.» e «Regalalo su Amazon». Dopo il 20/12 torna da sola quella di prima.
-  var NATALE = Date.now() < Date.parse('2026-12-20T23:59:59+01:00');
+  // a funghi», «Se ami i funghi e i gialli, non perdertelo.» e «Regalalo su Amazon». Dopo il 25/12 torna da sola quella di prima.
+  var NATALE = Date.now() < Date.parse('2026-12-25T23:59:59+01:00');
   var COP = 'immagini/libro/copertina-800.webp', DORSO = 'immagini/libro/dorso.webp';
 
   var f = document.createElement('link'); f.rel = 'stylesheet';

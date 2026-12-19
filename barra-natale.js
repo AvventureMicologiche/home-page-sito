@@ -5,7 +5,7 @@
    - Una barra rossa fissa in fondo allo schermo: a sinistra il giallo che gira (lo stesso libro 3D della scheda della
      mappa), «Questo Natale, regala un giallo», il titolo «A funghi con delitto», al computer largo una riga del libro,
      il prezzo grande in oro e il tasto «SU AMAZON». La × la chiude.
-   - FINO AL 20/12/2026 alle 23:59 (FINE). Dopo non fa più niente e tornano da sole le cose di prima: la striscia del
+   - FINO AL 25/12/2026 alle 23:59 (FINE). Dopo non fa più niente e tornano da sole le cose di prima: la striscia del
      libro nelle pagine funghi e nella home, la scheda del libro sulla mappa, l'anteprima della home.
    - DOVE: in TUTTE le pagine del sito (la riga <script> sta nella testata, lib-testata.js; le pagine già fatte la
      prendono da barra-natale-pagine.js), sulla mappa (index.html; la fa uscire uscita-libro.js nel momento della sua
@@ -21,10 +21,10 @@
    dal libro, dal titolo o dal tasto), barra_natale_chiusa.
    ⚠️ PREZZO: quello che si legge sulla pagina Amazon, 10,39 € (suo, 17/12; KDP dice 9,99). Se cambia, lo dice lui.
    Classi e id col prefisso bn- (mai nomi generici: la scheda del 27/11 si era stirata per classi uguali alla vetrina).
-   Da togliere dopo il 20/12: questo file, la riga in lib-testata.js e nelle pagine (node .github/scripts/
+   Da togliere dopo il 25/12: questo file, la riga in lib-testata.js e nelle pagine (node .github/scripts/
    barra-natale-pagine.js --togli), la riga in index.html e il ramo «BARRA» di uscita-libro.js. */
 (function () {
-  var FINE = Date.parse('2026-12-20T23:59:59+01:00');
+  var FINE = Date.parse('2026-12-25T23:59:59+01:00');
   var PREZZO = '10,39';                                         // quello che si vede su Amazon, detto da lui il 17/12
   var AMAZON = 'https://www.amazon.it/dp/B0HSZ41P8S';
   var forza = /[?&]anteprima=1/.test(location.search);
@@ -46,7 +46,7 @@
   var css = document.createElement('style');
   css.id = 'bn-css';
   css.textContent =
-    // fino al 20/12 la striscia del libro delle pagine funghi lascia il posto alla barra
+    // fino al 25/12 la striscia del libro delle pagine funghi lascia il posto alla barra
     '.fg-giallo{display:none !important}' +
     '#bn-barra{position:fixed;left:0;right:0;bottom:0;z-index:9000;box-sizing:border-box;color:#fff;font-family:"Segoe UI",-apple-system,Arial,sans-serif;' +
       'background:radial-gradient(120% 140% at 50% 0%,#b8101e 0%,#a4000f 55%,#8a000c 100%);box-shadow:0 -4px 16px rgba(0,0,0,.28);' +

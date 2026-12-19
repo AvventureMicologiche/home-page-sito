@@ -400,7 +400,7 @@ footer .copy { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--
   .js .su { opacity: 1; transform: none; }
 }
 </style>
-<script>document.documentElement.classList.add('js');if(Date.now()<Date.parse('2026-12-20T23:59:59+01:00'))document.documentElement.classList.add('bn-natale');/* la barra di Natale, vedi «LA BARRA DI NATALE» qui sotto */</script>
+<script>document.documentElement.classList.add('js');if(Date.now()<Date.parse('2026-12-25T23:59:59+01:00'))document.documentElement.classList.add('bn-natale');/* la barra di Natale, vedi «LA BARRA DI NATALE» qui sotto */</script>
 <style>
 /* 19/11/2026, IL LIBRO «A funghi con delitto». La striscia gialla del libro, attaccata sotto il menu: il menu cresce di 40 px e tutto il resto lo segue da solo */
 :root { --nav-h: 96px; }
@@ -422,8 +422,8 @@ html { scroll-padding-top: 100px; }
   .striscia-libro .lungo-s { display: none; }
   .striscia-libro .corto { display: inline; }
 }
-/* 7/12/2026, NATALE (Promo libro 2, mockup approvato il 1/12 in promo-libro/natale/): fino al 20/12 la striscia e' rossa con neve, alberello e campanelli
-   e dice «Idea regalo per chi va a funghi». La accende lo script subito dopo la striscia (classe .natale); dopo il 20/12 torna da sola quella gialla. */
+/* 7/12/2026, NATALE (Promo libro 2, mockup approvato il 1/12 in promo-libro/natale/): fino al 25/12 la striscia e' rossa con neve, alberello e campanelli
+   e dice «Idea regalo per chi va a funghi». La accende lo script subito dopo la striscia (classe .natale); dopo il 25/12 torna da sola quella gialla. */
 :root{
  --n-rosso:linear-gradient(#8f0d19,#8f0d19);
  --n-neve:linear-gradient(90deg,rgba(143,13,25,0) 0,rgba(143,13,25,0) 10%,#8f0d19 24%,#8f0d19 76%,rgba(143,13,25,0) 90%,rgba(143,13,25,0) 100%),radial-gradient(circle at 12% 30%,rgba(255,255,255,.55) 0 1.3px,transparent 2px) 0 0/46px 34px,
@@ -443,9 +443,9 @@ html { scroll-padding-top: 100px; }
 @media (max-width: 734px) { .striscia-libro.natale .n-cam { display: none !important; } .striscia-libro .n-alb { width: 17px; height: 24px; } }
 @media (max-width: 379px) { .striscia-libro.natale { gap: 6px; font-size: 12.5px; } .striscia-libro.natale .sep { display: none; } .striscia-libro.natale img { height: 26px; } .striscia-libro .n-alb { width: 15px; height: 21px; margin-right: -2px; } }
 @media (max-width: 339px) { .striscia-libro.natale { font-size: 11.5px; letter-spacing: -.02em; gap: 5px; } .striscia-libro.natale .n-alb { display: none !important; } }
-/* 17/12/2026, LA BARRA DI NATALE (scheda 157, sua scelta «A, come il Corriere»): fino al 20/12 la striscia e l'anteprima lasciano il posto alla barra rossa
+/* 17/12/2026, LA BARRA DI NATALE (scheda 157, sua scelta «A, come il Corriere»): fino al 25/12 la striscia e l'anteprima lasciano il posto alla barra rossa
    in fondo (barra-natale.js, copia uguale a quella del sito). La classe bn-natale la mette lo script in cima; il menu torna alto come prima della striscia.
-   Dopo il 20/12 torna tutto da solo. Da togliere dopo: queste righe, quelle con bn-natale nello script in cima e in uscita-libro.js, e barra-natale.js. */
+   Dopo il 25/12 torna tutto da solo. Da togliere dopo: queste righe, quelle con bn-natale nello script in cima e in uscita-libro.js, e barra-natale.js. */
 html.bn-natale .striscia-libro { display: none !important; }
 html.bn-natale { --nav-h: 56px; scroll-padding-top: 60px; }
 @media (max-width: 734px) { html.bn-natale { --nav-h: 92px; scroll-padding-top: 96px; } }
@@ -474,7 +474,7 @@ html.bn-natale { --nav-h: 56px; scroll-padding-top: 60px; }
     <span class="vai">Ora su Amazon<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <span class="n-cam"></span>
   </a>
-  <script>/* NATALE fino al 20/12/2026 (vedi il CSS «NATALE») */if(Date.now()<Date.parse('2026-12-20T23:59:59+01:00'))document.querySelector('.striscia-libro').classList.add('natale');</script>
+  <script>/* NATALE fino al 25/12/2026 (vedi il CSS «NATALE») */if(Date.now()<Date.parse('2026-12-25T23:59:59+01:00'))document.querySelector('.striscia-libro').classList.add('natale');</script>
 </header>
 
 <main id="top">
